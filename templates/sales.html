@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %} Sales {% endblock %}
+
+{%block content%} 
+    <h1>Manage Sales</h1>
+
+    <div class="tabsContainer">
+        <div class="tabBox">
+            <button class="tabBtn active">View sales</button>
+            <button class="tabBtn">Add sales</button>
+            <div class="line"></div>
+        </div>
+        
+        <div class="contentBox">
+        <div class="content active">
+            <h2>View Sales</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Culpa reprehenderit placeat soluta, numquam et corporis, fugiat veritatis dolorum doloribus commodi obcaecati delectus molestiae rem a dolore facere molestias deserunt? Molestias!</p>
+        </div>
+
+        <div class="content" id="addSalesContent">
+            
+            <p id="displayErrorMessages">Add sales to the list and submit all the sales once you have added all your sales</p>
+            <form id="addSaleForm">
+                <label for="date">Date:</label>
+                <input type="date" name="date" id="date" required>
+
+                <label for="item">Item: </label>
+                <select name="item" class="itemOptions" id="item" required>
+                    {% for item in menuItems %}
+                    <option value="{{item.item_id}}" data-price="{{item.price}}">{{item.item_name}}</option>
+                    {% endfor%}
+                </select>
+
+                <label for="quantity">Quantity: </label>
+                <input type="number" name="quantity" id="quantity" min="1" required>
+
+                <label for="total">Total: </label>
+                <input type="number" name="total" id="total" step="0.01" min="0" required>
+
+                <input type="submit" value="Add sale to list" id="addToListBtn">
+            </form>
+            
+
+            <div class="tableContainer">
+                <table class="table"></table>
+
+                <div class="tableBtns btnContainer">
+                    <button>Submit all</button>
+                    <button>Clear</button>
+                </div>
+                
+            </div>
+
+        </div>
+    </div>
+    </div>
+    
+
+    <!--Create tab widget and make add sales functionality-->
+    <script src="../static/scripts/sales.js"></script>
+{%endblock%}
