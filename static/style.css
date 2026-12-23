@@ -2,12 +2,13 @@
 body{
     margin: 0;
     padding: 0;
-    
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
 }
 
-ul {
+.navBar ul {
     display: flex;
-    list-style-type: none;
     margin: 0;
     padding: 0;
     justify-content: center;
@@ -21,10 +22,13 @@ ul {
     color: black;
 }
 
+ul {
+    list-style-type: none;
+}
+
 /*main content*/
 
 .mainContent{
-    justify-content: center;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -93,18 +97,19 @@ ul {
 
 
 /* add sales form*/
+
+
 form label{
     display: block;
     padding: 5px;
 }
 
-form input {
+#addSaleForm .addsales-input {
     margin: 5px;
 }
 
-form input, select {
-    width: 150px;
-    height: 30px;
+#addSaleForm .addsales-input{
+    padding: 5px 7px;
 }
 
 form{
@@ -113,6 +118,95 @@ form{
     justify-content: center;
     align-items: center;
 }
+
+/*form drop down search*/
+
+.dropdown-box .dropdown-content {
+    max-height: 240px;
+    overflow: auto;
+    display: none;
+    position: absolute;
+    z-index: 99 ;
+    background-color: white;
+    width: 100%;
+}
+
+.dropdown-box.active .dropdown-content {
+    display: block;
+}
+.dropdown-content ul{
+    padding: 0;
+    margin: 0;
+}
+
+.dropdown-content ul li {
+    font-size: 1rem;
+    padding: 2px 5px;
+    cursor: pointer;
+}
+
+.dropdown-content ul li.hide {
+    display: none;
+}
+
+.dropdown-content ul li:hover{
+    background-color: rgba(132, 132, 132, 0.174);
+}
+
+.dropdown-content ul li.activeItem {
+    background-color: rgba(80, 87, 168, 0.095);
+    color: blue;
+}
+
+.dropdown-box input {
+    outline: none;
+    padding: 7px 7px;
+    color: rgb(0, 0, 0);
+}
+
+.dropdown-box .selected-item {
+    position: relative;
+}
+
+
+
+
+
+
+/*arrow key beside select to indicate searchable*/
+.dropdown-box .selected-item::after {
+    content:" ";
+    width: 3px;
+    height: 3px;
+    border: 2px solid;
+    border-color: transparent black black transparent;
+    position: absolute;
+    top: 50%;
+    right: 10%;
+    transform: translateY(-70%)rotate(45deg) ;
+}
+
+.dropdown-box .selected-item, .dropdown-box .selected-item input {
+    cursor: pointer;
+}
+
+.dropdown-box .dropdown-content{
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.558);
+    border-radius: 5px;
+}
+
+.dropdown-box .dropdown-content .search-input{
+    padding: 5px;
+}
+
+.dropdown-box .dropdown-content .search-input input{
+    width: 90%;
+}
+
+.dropdown-box{
+    position: relative;
+}
+
 
 /*table styles*/
 
@@ -144,4 +238,8 @@ table, th ,td {
 .btnContainer button {
     width: 120px;
     padding: 10px;
+}
+
+.hidden {
+    display:none;
 }
