@@ -1,6 +1,9 @@
 {% extends 'base.html' %}
 
 {% block title %} Sales {% endblock %}
+{% block link %} 
+<link href="../static/DataTables/datatables.min.css" rel="stylesheet">
+{% endblock %}
 
 {%block content%} 
     <h1>Manage Sales</h1>
@@ -59,20 +62,39 @@
             
 
             <div class="tableContainer">
-                <table class="table"></table>
+                <table class="table display" id="table">
+                    <thead>
+                        <tr class="tableHeaders">
+                            <th>ID</th>
+                            <th>Date</th>
+                            <th>Item</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody class="table-body"></tbody>
+                </table>
 
                 <div class="tableBtns btnContainer hidden">
                     <button>Submit all</button>
                     <button>Clear</button>
+                    <button class="hidden" id="delete-sales-btn">Delete sales</button>
                 </div>
                 
             </div>
 
         </div>
+
+
+        
+    
     </div>
     </div>
     
 
     <!--Create tab widget and make add sales functionality-->
-    <script src="../static/scripts/sales.js"></script>
+
+    <script src="../static/jquery-4.1.0.min.js"></script>
+    <script src="../static/DataTables/datatables.min.js" ></script>
+    <script src="../static/myscripts/sales.js"></script>
 {%endblock%}
