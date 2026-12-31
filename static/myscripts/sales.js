@@ -34,8 +34,9 @@ tabs.forEach((tab,index) => {
         line.style.width = e.target.offsetWidth + "px";
         line.style.left = e.target.offsetLeft + "px";
 
-        allcontent.forEach(content => {content.classList.remove('active')})
+        allcontent.forEach(content => {content.classList.remove('active')});
         allcontent[index].classList.add('active');
+        
     })
 })
 
@@ -45,20 +46,21 @@ const form = document.querySelector('#addSaleForm');
 let sales = new Map();
 const totalInput = document.querySelector('#total');
 
-// add form data to table and map before real sales submission
+// add form data to table and hashmap when user submits the form
 form.addEventListener('submit', (e) => {
     e.preventDefault();
     // used to retrieve the item id
     const selectedItem = document.querySelector('.selected-item input');
     // veryify total is two decimal 
     const data = new FormData(form);
-    if(data.get('item') === null) {
+    if(data.get('item') === null || data.get('item') == "Select") {
         document.querySelector('#displayErrorMessages').innerText = "Please select an item.";
     } else {
         data.set("item_id",selectedItem.dataset.id);
         const salesSize = sales.size;
         sales.set(salesSize, data);
         addRow(data, salesSize);
+        document.querySelector('#displayErrorMessages').innerText = "Sale has been added to list.";
 
     }
 })
@@ -92,10 +94,14 @@ deletebtn.addEventListener('click', ()=> {
         sales.delete(selectedRowKey);
     });
 
-    console.log(sales);
+    if(sales.size == 0){
+        deletebtn.classList.add('hidden');
+    }
+
     addSalesTable.draw();
 })
 
+// function to display delete button
 function displayButton(rowCount) {
     if(rowCount > 0){
         if(deletebtn.classList.contains('hidden')){
@@ -106,45 +112,10 @@ function displayButton(rowCount) {
     }
 }
 
-// refresh table to display new data when we add a new entry
-function refreshTable(data){
-    const table_body = document.querySelector('.table-body');
-    let html = ``;
-    let rowNum = 0;
-    sales.forEach((data, key ) => {
-        addSalesTable.row.add({
-            name: 'Tiger Nixon',
-		    position: 'System Architect',
-		    salary: '$3,120',
-		    start_date: '2011/04/25',
-		    office: 'Edinburgh',
-		    extn: '5421'
-        }).draw();
-
-        /*
-        //const item = getOptionText(data.get('item')).innerText;
-        html += `<tr class="tableData" id="${key}">
-                        <td class="deleteAddedSaleBtn" id="${key}"> <button>Delete</button> </td>
-                        <td>${data.get('date')}</td>
-                        <td>${data.get('item')}</td>
-                        <td>${data.get('quantity')}</td>
-                        <td>£${data.get('total')}</td>
-                </tr>`*/
-    });
-    
-    if(table.classList.contains('hidden')){
-        table.classList.remove('hidden');
-    }
-    
-    //table_body.innerHTML = html;
-}
-
 
 // change value of total input when quantity has been increased
 const quantity = document.querySelector('#quantity');
 const total = document.querySelector('#total');
-
-
 quantity.addEventListener('change', changeTotal);
 
 // function to change the total when we change item or quantity
@@ -223,3 +194,7 @@ function openDropdown(){
 }
 
 
+// submit sales 
+document.querySelector('#submit-sales-btn').addEventListener('click', ()=> {
+   
+})

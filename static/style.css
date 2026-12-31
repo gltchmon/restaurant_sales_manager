@@ -1,3 +1,12 @@
+:root {
+  --main-button-color: rgb(40, 116, 166);
+  --main-bg-color:  rgb(41, 112, 156) ;
+}
+@font-face {
+  font-family: roboto; /* set name */
+  src: url(fonts/Roboto-VariableFont_wdth\,wght.ttf); /* url of the font */
+}
+
 /* nav styling*/
 body{
     margin: 0;
@@ -5,6 +14,10 @@ body{
     display: flex;
     justify-content: center;
     flex-direction: column;
+}
+
+p, label, button, input, th, tr, a, h1,li {
+  font-family: Roboto; /* use font */
 }
 
 .navBar ul {
@@ -57,10 +70,10 @@ ul {
 
 .line {
     position: absolute;
-    top: 55px;
+    top: 58px;
     left: 87px;
     width: 131px;
-    height: 4px;
+    height: 2px;
     background-color: black;
     border-radius: 10px;
     transition: all .2s ease-in-out;
@@ -96,17 +109,36 @@ ul {
 }
 
 
+
 /* add sales form*/
 
 
 form label{
     display: block;
     padding: 5px;
+    font-weight: 700;
 }
 
-#addSaleForm .addsales-input {
-    margin: 5px;
+#addSaleForm{
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.168);
+    border-radius: 10px;
+    padding: 2rem;
 }
+
+.formInputContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.formInputContainer label {
+    padding-right: 2rem;
+    width: 50px;
+    
+}
+
+
 
 #addSaleForm .addsales-input{
     padding: 5px 7px;
@@ -118,6 +150,33 @@ form{
     justify-content: center;
     align-items: center;
 }
+
+form input {
+    width: 200px;
+    height: 30px;
+}
+
+.buttonStyle {
+    background-color: var(--main-button-color);
+   color: white;
+   height: 40px;
+   border: none;
+   border-radius: 4px;
+   cursor: pointer;
+   font-weight: 700;
+   font-size: 1em;
+}
+
+.addFlexDisplay {
+    display: flex;
+}
+
+#displayErrorMessages {
+    text-align: center;
+    padding: 1rem;
+    color: rgb(35, 71, 128);
+}
+
 
 /*form drop down search*/
 
@@ -154,8 +213,8 @@ form{
 }
 
 .dropdown-content ul li.activeItem {
-    background-color: rgba(80, 87, 168, 0.095);
-    color: blue;
+    background-color: rgba(48, 55, 136, 0.196);
+    color: rgb(0, 0, 0);
 }
 
 .dropdown-box input {
@@ -191,7 +250,7 @@ form{
 }
 
 .dropdown-box .dropdown-content{
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.558);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.345);
     border-radius: 5px;
 }
 
@@ -220,6 +279,11 @@ form{
 
  th, td {
     padding: 15px;
+}
+
+thead {
+    background-color: var(--main-bg-color);
+    color: white;
 }
 
 table, th ,td {

@@ -14,3 +14,7 @@ def register_routes(app,db):
         # needs to be changed to current user id
         menuItems = Menu.query.filter(Menu.restaurant_id == "1").all()
         return render_template('sales.html', menuItems = menuItems)
+
+    @app.route('/sales/submitSales', methods = ['POST'])
+    def submitSales():
+        return "hello"

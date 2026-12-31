@@ -21,43 +21,55 @@
             <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Culpa reprehenderit placeat soluta, numquam et corporis, fugiat veritatis dolorum doloribus commodi obcaecati delectus molestiae rem a dolore facere molestias deserunt? Molestias!</p>
         </div>
 
-        <div class="content" id="addSalesContent">
+        <div class="content contentFlex" id="addSalesContent">
             
             
 
             <form id="addSaleForm">
-                <p id="displayErrorMessages">Add sales to the list and submit all the sales once you have added all your sales</p>
-                <label for="date">Date:</label>
-                <input type="date" name="date" id="date" required class="addsales-input">
+                <p id="displayErrorMessages">You can view added sales on the table below before submitting.</p>
+
+            
+                <div class="formInputContainer">
+                    <label for="date">Date:</label>
+                    <input type="date" name="date" id="date" required class="addsales-input">
+                </div>
                 
-                <label for="item">Item:</label>
+                <div class="formInputContainer">
+                    <label for="item">Item:</label>
                 <!--searchable dropdown-->
-                <div class="dropdown-box">
-                    <div class="selected-item">
-                        <input type="text" name="" value="Select" readonly id="" >
-                    </div>
-                    <div class="dropdown-content">
-                        <!--input to type search text-->
-                        <div class="search-input">
-                            <input type="text">
+                    <div class="dropdown-box">
+                        <div class="selected-item">
+                            <input type="text" name="" value="Select" readonly id="" >
                         </div>
-                        <!--the actual menu items-->
-                        <ul>
-                            <li class="dropdown-item activeItem" >Select</li>
-                            {% for item in menuItems %}
-                                <li class="dropdown-item" data-price="{{item.price}}" data-id="{{item.item_id}}">{{item.item_name}}</li>
-                            {% endfor%}
-                        </ul>
+                        <div class="dropdown-content">
+                            <!--input to type search text-->
+                            <div class="search-input">
+                                <input type="text">
+                            </div>
+                            <!--the actual menu items-->
+                            <ul>
+                                <li class="dropdown-item activeItem" >Select</li>
+                                {% for item in menuItems %}
+                                    <li class="dropdown-item" data-price="{{item.price}}" data-id="{{item.item_id}}">{{item.item_name}}</li>
+                                {% endfor%}
+                            </ul>
+                        </div>
                     </div>
                 </div>
+                
+                <div class="formInputContainer">
+                    <label for="quantity">Quantity: </label>
+                    <input type="number" name="quantity" id="quantity" min="1" required class="addsales-input">
+                </div>
+                
+                
+                <div class="formInputContainer">
+                    <label for="total">Total: </label>
+                    <input type="number" name="total" id="total" step="0.01" min="0" required class="addsales-input">
+                </div>
+                
 
-                <label for="quantity">Quantity: </label>
-                <input type="number" name="quantity" id="quantity" min="1" required class="addsales-input">
-
-                <label for="total">Total: </label>
-                <input type="number" name="total" id="total" step="0.01" min="0" required class="addsales-input">
-
-                <input type="submit" value="Add sale to list" id="addToListBtn" class="addsales-input">
+                <input type="submit" value="Add sale to list" id="addToListBtn" class="addsales-input buttonStyle">
             </form>
             
 
@@ -76,9 +88,9 @@
                 </table>
 
                 <div class="tableBtns btnContainer hidden">
-                    <button>Submit all</button>
-                    <button>Clear</button>
-                    <button class="hidden" id="delete-sales-btn">Delete sales</button>
+                    <button class="buttonStyle" id="submit-sales-btn">Submit all</button>
+                    <button class="buttonStyle">Clear</button>
+                    <button class="hidden buttonStyle" id="delete-sales-btn">Delete sales</button>
                 </div>
                 
             </div>
